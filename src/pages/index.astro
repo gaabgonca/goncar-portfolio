@@ -1,0 +1,1114 @@
+---
+import { getShippedApps } from '../lib/apps';
+
+const apps = await getShippedApps();
+
+const otherRoles = [
+  {
+    role: 'Full Stack React Engineer · Co-founder',
+    org: 'Carta Latina (self-employed)',
+    period: 'Sep 2025 — Jan 2026',
+    note: 'TCG marketplace MVP from ideation to 10K+ users. Next.js, Turborepo, Supabase, GitHub Actions.',
+  },
+  {
+    role: 'Full Stack React Native Engineer',
+    org: 'Mahisoft · SylvanRoad',
+    period: 'Mar 2023 — Apr 2024',
+    note: 'Sole mobile engineer on a contractor-management app (React Native + NestJS + PostgreSQL). 99% contractor adoption through offline-first design.',
+  },
+  {
+    role: 'CTO · Mobile Lead',
+    org: 'Ivent',
+    period: 'Feb 2021 — Jan 2023',
+    note: 'Led the team behind a social events app with 10K+ users; migrated Firebase to AWS Serverless.',
+  },
+  {
+    role: 'Flutter Engineer',
+    org: 'EPAM Systems',
+    period: 'Jun 2021 — Dec 2021',
+    note: 'Retail sector — Domain-Driven Design applied to mobile workflows.',
+  },
+  {
+    role: 'Full Stack Mobile Engineer',
+    org: 'Gaio Studios',
+    period: 'Jan 2020 — Jan 2021',
+    note: 'Doctor Pro healthcare app (Flutter + Firebase) — cut manual data entry by 40%.',
+  },
+];
+
+const marquee = [
+  'React Native',
+  'TypeScript',
+  'AI-driven development',
+  'Kotlin',
+  'Expo',
+  'GraphQL',
+  'Zustand',
+  'NestJS',
+  'Claude Code',
+  'Fastlane',
+];
+
+const stacks = [
+  'TypeScript',
+  'React Native',
+  'Expo',
+  'Kotlin',
+  'Next.js',
+  'NestJS',
+  'Zustand',
+  'Redux',
+  'TanStack Query',
+  'GraphQL',
+  'Supabase',
+  'PostgreSQL',
+  'AWS Lambda',
+  'Firebase',
+  'Claude Code',
+  'Cursor',
+  'Codex',
+  'Fastlane',
+  'Detox',
+  'GitHub Actions',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriel González — Senior React Native & AI Engineer</title>
+    <meta
+      name="description"
+      content="Senior mobile & full-stack engineer in Cartagena, Colombia. React Native, TypeScript and AI-driven development — with shipped apps on the App Store and Google Play."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#top">goncar<span>.co</span></a>
+      <nav>
+        <a href="#shipped">Shipped</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero">
+        <span class="watermark" aria-hidden="true">SHIPPED</span>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Senior mobile engineer — Cartagena, Colombia · UTC−5</p>
+          <h1>
+            Apps that reach the store,<br />
+            <em>not the backlog.</em>
+          </h1>
+          <p class="summary">
+            I'm Gabriel González — a senior mobile &amp; full-stack engineer
+            with 6+ years in React Native and TypeScript. I lead greenfield
+            builds and AI-driven development workflows for fintech, e-commerce
+            and health-tech teams, from architecture to the store listing. Four
+            of the apps below are live right now — tap the dock to check.
+          </p>
+          <div class="cta-row">
+            <a class="btn solid" href="mailto:gabriel@goncar.co">Email gabriel@goncar.co</a>
+            <a class="btn ghost" href="#shipped">See shipped apps</a>
+          </div>
+          <ul class="hero-meta">
+            <li><strong>6+ yrs</strong> mobile &amp; full stack</li>
+            <li><strong>4</strong> live store listings</li>
+            <li><strong>EN C2</strong> · ES native · IT B1</li>
+          </ul>
+        </div>
+
+        <!-- Signature: a home-screen dock of the real, live store icons -->
+        <div class="dock-stage" aria-label="Shipped apps dock">
+          <div class="dock-glow" aria-hidden="true"></div>
+          <div class="dock">
+            {apps.map((app) => (
+              <a
+                class="dock-app"
+                href={app.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`${app.name} on the ${app.storeLabel}`}
+              >
+                <span class="app-icon" style={`--tint:${app.tint}`}>
+                  <span class="monogram" aria-hidden="true">{app.monogram}</span>
+                  {app.iconUrl && (
+                    <img
+                      src={app.iconUrl}
+                      alt={`${app.name} app icon`}
+                      loading="eager"
+                      onerror="this.remove()"
+                    />
+                  )}
+                </span>
+                <span class="dock-label">{app.name}</span>
+              </a>
+            ))}
+          </div>
+          <p class="dock-caption">Live listings — icons pulled from the stores at build time.</p>
+        </div>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          {[0, 1].map(() => (
+            <span class="marquee-run">
+              {marquee.map((m) => (
+                <span class="marquee-item">{m}<i>✦</i></span>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- ============ SHIPPED APPS ============ -->
+      <section class="section" id="shipped">
+        <div class="section-head">
+          <p class="kicker">Proof of work</p>
+          <h2>Shipped &amp; on the shelves</h2>
+          <p class="lede">
+            Store links are the proof. Each card notes the AI level of the
+            engagement — my own 0–3 scale, from fully manual delivery to
+            AI-driven development leadership.
+          </p>
+        </div>
+
+        <div class="app-grid">
+          {apps.map((app) => (
+            <article class="app-card">
+              <div class="card-top">
+                <span class="app-icon small" style={`--tint:${app.tint}`}>
+                  <span class="monogram" aria-hidden="true">{app.monogram}</span>
+                  {app.iconUrl && (
+                    <img
+                      src={app.iconUrl}
+                      alt=""
+                      loading="lazy"
+                      onerror="this.remove()"
+                    />
+                  )}
+                </span>
+                <div class="card-title">
+                  <h3>{app.name}</h3>
+                  <p class="client">{app.company} · {app.client}</p>
+                </div>
+                <span class="platform">{app.platform}</span>
+              </div>
+
+              <p class="period">{app.period} · {app.role}</p>
+              <p class="impact">{app.impact}</p>
+
+              <div class="ai-level" aria-label={`AI level ${app.aiLevel} of 3: ${app.aiLevelLabel}`}>
+                <span class="ai-dots" aria-hidden="true">
+                  {[1, 2, 3].map((n) => (
+                    <i class={n <= app.aiLevel ? 'on' : ''}></i>
+                  ))}
+                </span>
+                <span class="ai-label">AI-L{app.aiLevel} · {app.aiLevelLabel}</span>
+              </div>
+
+              <ul class="tags">
+                {app.stack.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+
+              <a
+                class="store-link"
+                href={app.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on {app.storeLabel} <span class="arrow">↗</span>
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ============ EXPERIENCE ============ -->
+      <section class="section" id="experience">
+        <div class="section-head">
+          <p class="kicker">Background</p>
+          <h2>The rest of the road</h2>
+          <p class="lede">Earlier roles, side ventures and the groundwork behind the store links.</p>
+        </div>
+        <ol class="timeline">
+          {otherRoles.map((r) => (
+            <li>
+              <div class="tl-head">
+                <h3>{r.role}</h3>
+                <span class="tl-period">{r.period}</span>
+              </div>
+              <p class="tl-org">{r.org}</p>
+              <p class="tl-note">{r.note}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- ============ STACK ============ -->
+      <section class="section" id="stack">
+        <div class="section-head">
+          <p class="kicker">Toolbox</p>
+          <h2>Daily drivers</h2>
+          <p class="lede">
+            MSc in Computer Engineering (Universidad del Norte, cum laude) ·
+            Anthropic “Claude Code in Action” · Apollo GraphQL Developer ·
+            IELTS 8.0.
+          </p>
+        </div>
+        <ul class="stack-cloud">
+          {stacks.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+      </section>
+    </main>
+
+    <!-- ============ CONTACT ============ -->
+    <footer class="footer" id="contact">
+      <h2>Let's ship yours next<span class="dot">.</span></h2>
+      <p>Open to senior React Native / full-stack contract work.</p>
+      <div class="cta-row center">
+        <a class="btn solid" href="mailto:gabriel@goncar.co">gabriel@goncar.co</a>
+        <a class="btn ghost inverse" href="tel:+573215452493">+57 321 545 2493</a>
+      </div>
+      <p class="fineprint">
+        <!-- TODO: replace # with real profile URLs -->
+        <a href="#">LinkedIn</a> · <a href="#">GitHub</a> · Cartagena, Colombia ·
+        © {new Date().getFullYear()} Gabriel González
+      </p>
+    </footer>
+
+    <style is:global>
+      /* ==========================================================
+         Palette: ONE primary (Caribbean teal) + its complement
+         (sunset coral). Every other value is a shade or a neutral
+         derived from the primary.
+         ========================================================== */
+      :root {
+        --teal-950: #032726;
+        --teal-900: #043b3a;
+        --teal-700: #075b59;
+        --teal-500: #0a7c7a; /* primary */
+        --teal-300: #7fbdbb;
+        --teal-100: #d8ecea;
+        --coral-600: #e84a28;
+        --coral-500: #ff5c39; /* complementary accent */
+        --coral-100: #ffe4dc;
+        --paper: #f2f7f6; /* teal-tinted white */
+        --card: #ffffff;
+        --ink: #062a29; /* darkest teal as "black" */
+        --ink-soft: #3d5a58;
+        --line: #cbdedb;
+        --radius: 18px;
+        --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+        --font-body: 'Instrument Sans', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1200px 600px at 85% -10%, var(--teal-100), transparent 60%),
+          var(--paper);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--coral-500);
+        color: #fff;
+      }
+
+      a {
+        color: var(--teal-700);
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        line-height: 1.04;
+        margin: 0;
+      }
+
+      /* Film-grain overlay — makes flat fills feel printed, not rendered */
+      .grain {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        pointer-events: none;
+        opacity: 0.055;
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px clamp(20px, 4vw, 44px);
+        background: color-mix(in srgb, var(--paper) 82%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .wordmark {
+        font-family: var(--font-mono);
+        font-weight: 500;
+        font-size: 15px;
+        letter-spacing: 0.02em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .wordmark span {
+        color: var(--coral-500);
+      }
+
+      .topbar nav {
+        display: flex;
+        gap: 24px;
+      }
+
+      .topbar nav a {
+        position: relative;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        text-decoration: none;
+        color: var(--ink-soft);
+        padding-bottom: 3px;
+      }
+
+      .topbar nav a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--coral-500);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.22s ease;
+      }
+
+      .topbar nav a:hover {
+        color: var(--ink);
+      }
+
+      .topbar nav a:hover::after {
+        transform: scaleX(1);
+      }
+
+      /* ---------- hero ---------- */
+      .hero {
+        position: relative;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 72px 24px 96px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 56px;
+        align-items: center;
+        overflow: hidden;
+      }
+
+      /* Signature: giant outlined watermark anchoring the hero */
+      .watermark {
+        position: absolute;
+        right: -0.08em;
+        bottom: -0.24em;
+        z-index: 0;
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: clamp(7rem, 19vw, 15rem);
+        letter-spacing: -0.03em;
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--teal-300);
+        opacity: 0.4;
+        user-select: none;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      .hero-copy,
+      .dock-stage {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--teal-700);
+        border: 1px solid var(--teal-300);
+        border-radius: 999px;
+        padding: 7px 14px;
+        margin: 0 0 22px;
+        background: color-mix(in srgb, var(--card) 65%, transparent);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 5.4vw, 4.2rem);
+        font-weight: 800;
+        letter-spacing: -0.022em;
+        margin-bottom: 22px;
+      }
+
+      .hero h1 em {
+        font-style: normal;
+        color: var(--coral-500);
+        background: linear-gradient(transparent 68%, var(--coral-100) 68%);
+      }
+
+      .summary {
+        font-size: 1.07rem;
+        color: var(--ink-soft);
+        max-width: 54ch;
+        margin: 0 0 30px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 30px;
+      }
+
+      .cta-row.center {
+        justify-content: center;
+      }
+
+      .btn {
+        font-family: var(--font-mono);
+        font-size: 13.5px;
+        text-decoration: none;
+        padding: 13px 22px;
+        border-radius: 999px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn.solid {
+        background: var(--coral-500);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(232, 74, 40, 0.35);
+      }
+
+      .btn.solid:hover {
+        background: var(--coral-600);
+        box-shadow: 0 12px 26px rgba(232, 74, 40, 0.4);
+      }
+
+      .btn.ghost {
+        border: 1.5px solid var(--teal-500);
+        color: var(--teal-700);
+        background: transparent;
+      }
+
+      .btn.ghost:hover {
+        background: var(--teal-100);
+      }
+
+      .btn.ghost.inverse {
+        color: var(--teal-100);
+        border-color: var(--teal-500);
+      }
+
+      .btn.ghost.inverse:hover {
+        background: var(--teal-900);
+      }
+
+      .hero-meta {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 26px;
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--ink-soft);
+      }
+
+      .hero-meta strong {
+        color: var(--teal-700);
+      }
+
+      /* ---------- the dock ---------- */
+      .dock-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .dock-glow {
+        position: absolute;
+        inset: -14% -8%;
+        background:
+          radial-gradient(58% 52% at 50% 40%, rgba(10, 124, 122, 0.22), transparent 70%),
+          radial-gradient(36% 30% at 74% 20%, rgba(255, 92, 57, 0.2), transparent 70%);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .dock {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 34px;
+        padding: 34px 38px;
+        background: color-mix(in srgb, #ffffff 68%, transparent);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        border-radius: 32px;
+        backdrop-filter: blur(12px);
+        box-shadow:
+          0 30px 60px rgba(4, 59, 58, 0.18),
+          inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+
+      .dock-app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+
+      .app-icon {
+        --size: 96px;
+        position: relative;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 24%;
+        background: var(--tint, var(--teal-500));
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        box-shadow:
+          0 12px 24px rgba(4, 59, 58, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .dock-app:hover .app-icon,
+      .dock-app:focus-visible .app-icon {
+        transform: translateY(-7px) scale(1.05) rotate(-1.5deg);
+        box-shadow: 0 22px 36px rgba(4, 59, 58, 0.34);
+      }
+
+      .app-icon .monogram {
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: calc(var(--size) * 0.42);
+        color: rgba(255, 255, 255, 0.95);
+      }
+
+      .app-icon img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .app-icon.small {
+        --size: 56px;
+        border-radius: 26%;
+        box-shadow: 0 6px 14px rgba(4, 59, 58, 0.2);
+      }
+
+      .dock-label {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-soft);
+      }
+
+      .dock-app:hover .dock-label {
+        color: var(--coral-600);
+      }
+
+      .dock-caption {
+        position: relative;
+        z-index: 1;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      /* ---------- marquee divider ---------- */
+      .marquee {
+        overflow: hidden;
+        background: var(--teal-900);
+        border-block: 3px solid var(--coral-500);
+        padding: 13px 0;
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        animation: marquee 26s linear infinite;
+      }
+
+      .marquee-run {
+        display: flex;
+      }
+
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--teal-100);
+        white-space: nowrap;
+      }
+
+      .marquee-item i {
+        font-style: normal;
+        color: var(--coral-500);
+        margin: 0 22px;
+      }
+
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ---------- sections ---------- */
+      .section {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 84px 24px;
+      }
+
+      .section + .section {
+        border-top: 1px solid var(--line);
+      }
+
+      .section-head {
+        max-width: 64ch;
+        margin-bottom: 44px;
+      }
+
+      .kicker {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--coral-600);
+        margin: 0 0 10px;
+      }
+
+      .kicker::before {
+        content: '—— ';
+        color: var(--teal-300);
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.018em;
+        margin-bottom: 12px;
+      }
+
+      .lede {
+        color: var(--ink-soft);
+        margin: 0;
+      }
+
+      /* ---------- app cards ---------- */
+      .app-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px;
+      }
+
+      .app-card {
+        position: relative;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow: hidden;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      /* coral edge sweeps in on hover */
+      .app-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--coral-500), var(--teal-500));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.28s ease;
+      }
+
+      .app-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--teal-300);
+        box-shadow: 0 20px 40px rgba(4, 59, 58, 0.14);
+      }
+
+      .app-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .card-top {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .card-title {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .card-title h3 {
+        font-size: 1.28rem;
+        font-weight: 600;
+      }
+
+      .client {
+        font-size: 0.88rem;
+        color: var(--ink-soft);
+        margin: 2px 0 0;
+      }
+
+      .platform {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: var(--teal-100);
+        color: var(--teal-700);
+        white-space: nowrap;
+      }
+
+      .period {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--teal-700);
+        margin: 0;
+      }
+
+      .impact {
+        margin: 0;
+        color: var(--ink-soft);
+      }
+
+      .ai-level {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .ai-dots {
+        display: inline-flex;
+        gap: 5px;
+      }
+
+      .ai-dots i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--teal-100);
+      }
+
+      .ai-dots i.on {
+        background: var(--coral-500);
+      }
+
+      .ai-label {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--ink-soft);
+      }
+
+      .tags {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .tags li {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+      }
+
+      .store-link {
+        margin-top: auto;
+        align-self: flex-start;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--coral-600);
+      }
+
+      .store-link .arrow {
+        display: inline-block;
+        transition: transform 0.18s ease;
+      }
+
+      .store-link:hover .arrow {
+        transform: translate(3px, -3px);
+      }
+
+      /* ---------- timeline ---------- */
+      .timeline {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .timeline li {
+        position: relative;
+        padding: 24px 0 24px 30px;
+        border-bottom: 1px dashed var(--line);
+      }
+
+      .timeline li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 34px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--teal-500);
+        box-shadow: 0 0 0 4px var(--teal-100);
+      }
+
+      .timeline li:first-child::before {
+        background: var(--coral-500);
+        box-shadow: 0 0 0 4px var(--coral-100);
+      }
+
+      .timeline li:last-child {
+        border-bottom: none;
+      }
+
+      .tl-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 16px;
+      }
+
+      .tl-head h3 {
+        font-size: 1.06rem;
+        font-weight: 600;
+      }
+
+      .tl-period {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--teal-700);
+      }
+
+      .tl-org {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        margin: 4px 0 6px;
+      }
+
+      .tl-note {
+        margin: 0;
+        color: var(--ink-soft);
+        max-width: 74ch;
+      }
+
+      /* ---------- stack cloud ---------- */
+      .stack-cloud {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .stack-cloud li {
+        font-family: var(--font-mono);
+        font-size: 13px;
+        padding: 8px 15px;
+        border-radius: 999px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      .stack-cloud li:hover {
+        background: var(--teal-900);
+        border-color: var(--teal-900);
+        color: var(--teal-100);
+        transform: translateY(-2px);
+      }
+
+      /* ---------- footer ---------- */
+      .footer {
+        background: linear-gradient(180deg, var(--teal-900), var(--teal-950));
+        color: var(--teal-100);
+        text-align: center;
+        padding: 96px 24px 52px;
+      }
+
+      .footer h2 {
+        font-size: clamp(2rem, 4.4vw, 3.2rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+        color: #fff;
+      }
+
+      .footer h2 .dot {
+        color: var(--coral-500);
+      }
+
+      .footer > p {
+        color: var(--teal-300);
+        margin: 0 0 30px;
+      }
+
+      .fineprint {
+        margin-top: 52px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+      }
+
+      .fineprint,
+      .fineprint a {
+        color: var(--teal-300);
+      }
+
+      .fineprint a:hover {
+        color: var(--coral-500);
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+          gap: 48px;
+          padding: 56px 24px 72px;
+        }
+
+        .watermark {
+          font-size: clamp(6rem, 26vw, 10rem);
+        }
+
+        .app-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .topbar nav {
+          gap: 14px;
+        }
+
+        .dock {
+          gap: 20px 22px;
+          padding: 26px;
+        }
+
+        .app-icon {
+          --size: 76px;
+        }
+      }
+
+      /* ---------- motion & a11y ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .marquee-track {
+          animation: none;
+        }
+
+        .btn,
+        .app-icon,
+        .app-card,
+        .app-card::before,
+        .topbar nav a::after,
+        .stack-cloud li,
+        .store-link .arrow {
+          transition: none;
+        }
+      }
+
+      :focus-visible {
+        outline: 2.5px solid var(--coral-500);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+    </style>
+  </body>
+</html>
