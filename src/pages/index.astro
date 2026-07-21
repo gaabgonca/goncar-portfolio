@@ -144,7 +144,7 @@ const stacks = [
                 rel="noopener noreferrer"
                 title={`${app.name} on the ${app.storeLabel}`}
               >
-                <span class="app-icon" style={`--tint:${app.tint}`}>
+                <span class={`app-icon${app.id === 'auction' ? ' zoom' : ''}`} style={`--tint:${app.tint}`}>
                   <span class="monogram" aria-hidden="true">{app.monogram}</span>
                   {app.iconUrl && (
                     <img
@@ -192,7 +192,7 @@ const stacks = [
           {apps.map((app) => (
             <article class="app-card">
               <div class="card-top">
-                <span class="app-icon small" style={`--tint:${app.tint}`}>
+                <span class={`app-icon${app.id === 'auction' ? ' zoom' : ''} small`} style={`--tint:${app.tint}`}>
                   <span class="monogram" aria-hidden="true">{app.monogram}</span>
                   {app.iconUrl && (
                     <img
@@ -651,6 +651,12 @@ const stacks = [
         width: 100%;
         height: 100%;
         object-fit: cover;
+      }
+
+      /* Auction.com icon has a faint blue border baked into the source art;
+         zoom in 10% so it bleeds past the rounded mask instead of showing. */
+      .app-icon.zoom img {
+        transform: scale(1.1);
       }
 
       .app-icon.small {
